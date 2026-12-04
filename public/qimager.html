@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Accessible Image Uploader made with Svelte 5</title>
+    <link rel="shortcut icon" href="#">
+    <link rel="stylesheet" href="./prism.css">
+    <script src="./prism.js"></script>
+</head>
+
+<body>
+
+    <form method="post" action="./">
+
+    <h1>Accessible Image Uploader made with Svelte 5</h1>
+
+    <input type="hidden" id="a" value="">
+    <input type="hidden" id="b" value="">
+    <input type="hidden" id="c" value="">
+    <input type="hidden" id="d" value="">
+
+    <qimager
+        data-api="https://10.0.1.221:8043/api/v1/files"
+        data-field="a"
+        data-height="30"
+        data-width="203"
+    ></qimager>
+
+    <qimager
+        data-api="https://10.0.1.221:8043/api/v1/files"
+        data-debug='true'
+        data-field="b"
+        data-type="2"
+        data-display-height="400"
+        data-display-width="770"
+    ></qimager>
+
+    <qimager
+        data-api="https://10.0.1.221:8043/api/v1/files"
+        data-field="c"
+        data-type="2"
+        data-max-height="400"
+        data-max-width="1240"
+    ></qimager>
+
+    <qimager
+        data-api="https://10.0.1.221:8043/api/v1/files"
+        data-field="d"
+    ></qimager>
+
+    <imagerbox></imagerbox>
+    <message></message>
+
+    </form>
+
+    <script type="module">
+    import "../src/assets/QImager.scss";
+    import "../src/QImager";
+    </script>
+
+</body>
+
+</html>
