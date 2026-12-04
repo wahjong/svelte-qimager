@@ -1,0 +1,23 @@
+{
+    "compilerOptions":
+    {
+        "rootDir": "../../",
+        "baseUrl": ".",
+        "target": "ESNEXT",
+        "allowJs": true,
+        "checkJs": false,
+        "moduleResolution": "bundler",
+        "types": ["node", "svelte"],
+        "paths": {},
+        "strict": true,
+        "noImplicitAny": false,
+        "noImplicitThis": false,
+        "strictNullChecks": true,
+        "esModuleInterop": true,
+        "allowSyntheticDefaultImports": true,
+        "isolatedModules": false
+    },
+    "include": [
+        "src"
+    ]
+}

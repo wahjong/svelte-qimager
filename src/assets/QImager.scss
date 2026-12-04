@@ -1,0 +1,180 @@
+@use '../../../svelte-modalbox/src/assets/tingle.scss';
+
+.qimage-wrapper {
+    background-color: #c9c9c9;
+    display: inline-block;
+    text-align: center;
+    position: relative;
+
+    &.src {
+        background-color: transparent;
+    }
+
+    .qholder {
+        -webkit-box-sizing:border-box;
+        box-sizing: border-box;
+        position: relative;
+
+        &.drop-area {
+            border: 2px dashed #000;
+            margin: 4px;
+        }
+
+        &.drop-area.highlight {
+            background-color: #93CFFF;
+            border-color: #93CFFF;
+        }
+
+        &.pic {
+            background-color: transparent;
+            border: 0;
+        }
+
+        .text-hidden {
+            display: none;
+        }
+
+        button {
+            background-color: white;
+            border: none;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            position: absolute;
+            cursor: pointer;
+            height: 50px;
+            width: 50px;
+            padding: 0;
+            margin: auto auto;
+            /*-webkit-filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.3));*/
+            /*filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.3))*/
+        }
+
+        button svg * {
+            fill: currentColor;
+        }
+
+        img {
+            vertical-align: bottom;
+        }
+
+        label {
+            background-color: #1E90FF;
+            color: white;
+            display: inline-block;
+            left: 0;
+            line-height: 10px;
+            padding: 1px 2px;
+            position: absolute;
+            top: -12px;
+        }
+
+        /*
+        .btn-edit {
+            opacity: 0;
+            transition: visibility 0s, opacity 0.3s linear;
+        }
+
+        .btn-edit.hover {
+            animation: scale .2s cubic-bezier(0,1.02,.7,1.21) forwards;
+            visibility: visible;
+            opacity: 1;
+        }
+        */
+
+        .btn-edit,
+        .btn-upload {
+
+            border-radius: 5px;
+
+            &.btn-tiny {
+                /*-webkit-filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.5));*/
+                /*filter: drop-shadow(1px 1px 1px rgba(0, 0, 0, 0.5));*/
+                height: 20px;
+                width: 20px;
+                position: absolute;
+            }
+        }
+
+    }
+
+    .qmeter {
+        position: absolute;
+        right: 0;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        overflow: hidden;
+    }
+
+    .qmeter:before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; bottom: 0; right: 0;
+        background-image: linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.2) 25%,
+            transparent 25%,
+            transparent 50%,
+            rgba(255, 255, 255, 0.2) 50%,
+            rgba(255, 255, 255, 0.2) 75%,
+            transparent 75%,
+            transparent
+        );
+        background-size: 20px 20px;
+        /*animation: move 2s linear infinite;*/
+        overflow: hidden;
+    }
+
+    .qmeter > span {
+        background-color: #93CFFF;
+        /*box-shadow: inset 0 2px 9px rgba(255,255,255,0.3), inset 0 -1px 4px rgba(0,0,0,0.4);*/
+        height: 100%;
+        left: 0;
+        position: absolute;
+    }
+
+    .qmeter > small {
+        position: relative;
+    }
+
+    .qmeter > span:after {
+        content: "";
+        position: absolute;
+        top: 0; left: 0; bottom: 0; right: 0;
+        background-image: linear-gradient(
+            -45deg,
+            rgba(255, 255, 255, 0.2) 25%,
+            transparent 25%,
+            transparent 50%,
+            rgba(255, 255, 255, 0.2) 50%,
+            rgba(255, 255, 255, 0.2) 75%,
+            transparent 75%,
+            transparent
+        );
+        background-size: 20px 20px;
+        animation: move 2s linear infinite;
+        overflow: hidden;
+    }
+
+    .qmeter > span:after, .animate > span > span {
+        animation: move 2s linear infinite;
+    }
+
+    @keyframes move {
+        0% {
+            background-position: 0 0;
+        }
+        100% {
+            background-position: 50px 50px;
+        }
+    }
+
+    /*
+    .tweened {
+        transition: width 1s ease-in-out;
+    }
+    */
+
+}
