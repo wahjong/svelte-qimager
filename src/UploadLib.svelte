@@ -27,21 +27,15 @@ export const wordings = {
 import { html_entity_decode } from '../../svelte-textfield/src/actions/htmlentities';
 
 export function titleInfilename(url: string) {
-    console.log('%ctitleInfilename', 'background-color:green', url);
-
-    // if (!url) return;
 
     const matches = decodeURIComponent(url).match(/([^/]*)\.(gif|jp?g|png|svg)/gi);
 
     let filename = '';
     if (matches) {
-        // let filename = decodeURIComponent(url).match(/([^/]*)\.(gif|jp?g|png|svg)/gi)
         filename = matches[0];
     }
-    console.log('%cfilename', 'background-color:orange', filename);
     let title = '';
 
-    // if ( (match = filename.match(/.*\(([^)]+)\)/)) != null ) {
     const match = filename.match(/\((.+)\)/);
     if (match) {
         title = match[1];
@@ -50,26 +44,22 @@ export function titleInfilename(url: string) {
         if (matches)
             title = matches[1];
     }
-    console.log('%ctitle', 'background-color:purple', title);
 
     return title;
 }
 
 export function getImageAlt(html: string) {
-    console.log('%cgetImageAlt', 'background-color:green', html);
     const img = {alt:'', src:''};
     if (!html) return img.alt;
-    // find alt|src between quote('") including escape quote
+
     let match = [...html.matchAll(/(?:\s(src|alt)=)(["'])((?:(?!\2|\\).|\\.)*)\2/g)];
     for (let i = 0; i < match.length; i++) {
         if (!match[i]) continue;
         img[match[i][1]] = match[i][3];
     }
-    console.log('%cimg', 'background-color:purple', img);
     return html_entity_decode(img.alt);
 }
 
-// prevent double quote between HTML native serialization and svelte
 export function decodeHtmlEntities(str) {
     const ele = document.createElement('textarea');
     ele.innerHTML = str;

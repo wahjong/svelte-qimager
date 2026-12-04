@@ -1,7 +1,6 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { resolve } from 'node:path';
 
 import { defineConfig } from 'vite';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
@@ -11,7 +10,6 @@ import { visualizer } from 'rollup-plugin-visualizer';
 
 function getLocalIp() {
     for (let interfaces of Object.values(os.networkInterfaces())) {
-        console.log('\x1b[41m%s\x1b[0m', '32:interfaces', interfaces);
         if (!interfaces) continue;
         for (let int of interfaces) {
             if (int.address.startsWith('10.') ||
@@ -25,8 +23,6 @@ function getLocalIp() {
 const eth1 = getLocalIp();
 
 const usesourcemap = true;
-
-// const production = process.env.NODE_ENV === 'production';
 
 export default defineConfig({
 
@@ -94,7 +90,7 @@ export default defineConfig({
 
             output: {
                 format: 'iife',
-                assetFileNames: 'dist/switchery.[ext]',
+                assetFileNames: 'dist/QImager.[ext]',
                 entryFileNames: 'dist/[name].js',
                 globals: {},
             },

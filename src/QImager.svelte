@@ -69,7 +69,6 @@ let form;
 const mimetypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/svg+xml'];
 const extension = /\.(jp?g|png|svg)$/;
 
-// remove HTML native serialization between double quotes, or svelte <img will double encode again.
 let src = $derived(decodeHtmlEntities(src0));
 let title = $derived(decodeHtmlEntities(title0));
 
@@ -115,7 +114,6 @@ let dropwidth = $derived.by(() => {
 });
 
 async function getImageSize(url: string) {
-    console.log('%cgetImageSize', 'background-color:green', url);
 
     const notfound = {
             height: undefined,
@@ -146,13 +144,11 @@ async function getImageSize(url: string) {
 
 getImageSize(src)
     .then((res) => {
-        console.log('%cgetImageSize.then(res)', 'background-color:green', res);
         imageHeight = res.height;
         imageWidth = res.width;
     });
 
 function uploadHandler(event) {
-    console.log('%cuploadHandler', 'background-color:green', this, event);
     form = document.createElement('form');
     const input = document.createElement('input');
     input.type = 'file';
@@ -196,15 +192,12 @@ type TUploadFileResponse = {
 };
 
 async function uploadImage(files) {
-    console.log('%casync uploadImage', 'background-color:green', files);
 
     const upfiles = files || this.upfiles.files;
-    console.log('%cupfiles', 'background-color:purple', upfiles);
 
     const fd = new FormData();
 
     if ( upfiles.length > 1 ) {
-        console.log('%cChecking document.body.removeChild form?', 'background-color:purple', form);
         form ? document.body.removeChild(form) : null;
 
         if (message) {
@@ -219,7 +212,6 @@ async function uploadImage(files) {
     for (let i = 0; i < upfiles.length; i++) {
 
         let file = upfiles[i];
-        console.log('%cfile', 'background-color:purple', i, file);
 
         title = file.name;
 
@@ -230,17 +222,14 @@ async function uploadImage(files) {
                     let freader = new FileReader();
 
                     freader.onload = function(event: ProgressEvent<FileReader>) {
-                        console.log('%cfreader.onload', 'background-color:green', event.target, event);
 
                         let image = new Image();
 
                         image.onload = function(event: Event) {
-                            console.log('%cimage[%s].onload', 'background-color:green', i, event);
                             const img = this as HTMLImageElement;
                             resolve({height: img.height, width: img.width});
                         }
 
-                        //Set the Base64 string return from FileReader as source.
                         image.src = this.result as string;
                     }
 
@@ -259,7 +248,7 @@ async function uploadImage(files) {
             );
         }
         else if (!(mimetypes.indexOf(file.type) != -1) ||
-        !extension.test(file.name.toLowerCase())) { // validate format
+        !extension.test(file.name.toLowerCase())) {
             message.push(
                 stringFormat(
                     'invalid_image_format',
@@ -276,7 +265,6 @@ async function uploadImage(files) {
     }
 
     Promise.all(filereaders).then(function(loadimages) {
-        console.log('%cfilereaders.then(loadimages)', 'background-color:green', loadimages);
         for (let i = 0; i < loadimages.length; i++) {
 
             if (
@@ -333,8 +321,7 @@ async function uploadImage(files) {
         }
 
         if (!checkedfiles.length) {
-            // remove <form>
-            console.log('checking document.body.removeChild form?', form);
+
             form ? document.body.removeChild(form) : null;
 
             message.open();
@@ -348,39 +335,29 @@ async function uploadImage(files) {
         if (type)
             fd.append('type', type);
 
-        // Wah@20201127 fixed req.body null, upfiles should be last append data
         for (let i = 0; i < checkedfiles.length; i++) {
             fd.append('upfiles', checkedfiles[i]);
         }
-
-        console.log('%cUploading files...', 'background-color:purple');
         const xhr = new XMLHttpRequest();
         xhr.open('POST', api);
         xhr.setRequestHeader('enctype', 'multipart/form-data');
 
         xhr.upload.onprogress = function(e) {
-            console.log('xhr.upload.onprogress', e);
             percent = Math.ceil((e.loaded / e.total) * 100);
         }
 
         xhr.onload = () => {
-            console.log('%cQImager.xhr.onload', 'background-color:green', xhr, xhr.status, xhr.responseText);
 
             const response: TUploadFileResponse = JSON.parse(xhr.responseText);
-            console.log('%cresponse', 'background-color:purple', response);
 
             if (xhr.status === 200) {
 
                 response.files.forEach(function(file: TUploadFile) {
 
-                    console.log('%cfile.filename', 'background-color:purple', file.filename);
-
                     if (file.status == 200) {
 
                         src = encodeURI(file.url);
                         title = titleInfilename(file.url);
-                        console.log('%cuploaded encodeURI', 'background-color:purple', src);
-                        console.log('%cuploaded titleInfilename', 'background-color:purple', title);
 
                     } else if (file.status == 500) {
 
@@ -417,8 +394,6 @@ async function uploadImage(files) {
                 if (!message.isEmpty()) {
                     message.open();
                 }
-
-                console.log('%cChecking document.body.removeChild form?', 'background-color:purple', form);
                 form ? document.body.removeChild(form) : null;
 
             }
@@ -432,7 +407,6 @@ async function uploadImage(files) {
 }
 
 function editHandler(event) {
-    console.log('%ceditHandler', 'background-color:green', event);
     if (imagerbox && title) {
         imagerbox.open(
             image,
@@ -443,43 +417,12 @@ function editHandler(event) {
     }
 }
 
-// function imgMouseover(event: MouseEvent | FocusEvent) {
-console.log('%cimgMouseover', 'background-color:green', event);
-
-//     if (event.target instanceof HTMLImageElement) {
-//         hover = true;
-//     }
-// }
-
-// function imgMouseout(event: MouseEvent | FocusEvent) {
-
-//     if (event instanceof FocusEvent) return;
-
-//     if (event.target instanceof HTMLImageElement) {
-//         // console.log('%cmouseout', 'background-color:green', event.target, event);
-//         let mouse = {x: 0, y: 0};
-//         mouse.x = event.clientX || event.pageX;
-//         mouse.y = event.clientY || event.pageY;
-
-//         let containerRectangle = event.target.getBoundingClientRect();
-//         if (mouse.x > containerRectangle.left && mouse.x < containerRectangle.right &&
-//             mouse.y > containerRectangle.top && mouse.y < containerRectangle.bottom) {
-//         } else {
-//             hover = false;
-//         }
-//     }
-// }
-
 function ImagerConfirmCallback(text) {
-    console.log('%cImagerConfirmCallback', 'background-color:green', text);
     title = html_entity_decode(text);
 }
 
 function ImagerDeleteCallback() {
-    console.log('%cImagerDeleteCallback', 'background-color:green', this);
-    console.log('%cimage', 'background-color:purple', image);
     image = image ? image : this;
-    console.log('%csrc', 'background-color:purple', src);
 
     src = '';
     title = '';
@@ -492,11 +435,9 @@ function ImagerDeleteCallback() {
 }
 
 function afterDeleted() {
-    console.log('%cQImager.afterDeleted', 'background-color:green', pid);
 
     if (pid) {
         store.update(orig => {
-            console.log('%cstore.update', 'background-color:green', pid);
             if (orig[pid] && orig[pid][field]) {
                 orig[pid][field].src = null;
                 orig[pid][field].html = '';
@@ -514,26 +455,19 @@ function preventDefaults(event) {
 }
 
 function handleDrop(event) {
-    console.log('%chandleDrop', 'background-color:green', event);
     let dt = event.dataTransfer;
-    console.log('%cdt.files', 'background-color:purple', dt.files);
     uploadImage(dt.files);
 }
 
 export function enable(state) {
-    console.log('%cQImager.enable', 'background-color:green', field, state);
     focused = state;
 }
 
 $effect(() => {
-    console.log('%cQImager.$effect', 'background-color:green', pid, image ? image.outerHTML : '');
     let html = image ? image.outerHTML.replace(/(\s*class=\"[^"]+)(\s+svelte-[^"]+)/g, '$1') : '';
 
     if (pid) {
         store.update(orig => {
-            console.log('%cstore.update', 'background-color:brown', pid, field);
-            console.log('%csrc', 'background-color:blue', src);
-            console.log('%chtml', 'background-color:blue', html);
             if (orig[pid] && orig[pid][field]) {
                 orig[pid][field].src = src;
                 orig[pid][field].html = html;
@@ -565,8 +499,6 @@ $effect(() => {
     }
 
     if (debug) {
-        console.log('src', src);
-        console.log('html', html);
         jsonPrism = Prism.highlight(src, Prism.languages.json);
         htmlPrism = Prism.highlight(html, Prism.languages.markup);
     }
@@ -576,14 +508,12 @@ $effect(() => {
 });
 
 function getElementContentWidth(element) {
-    console.log('%cgetElementContentWidth', 'background-color:green', element)
     var styles = window.getComputedStyle(element);
     var padding = parseInt(styles.paddingLeft) + parseInt(styles.paddingRight)
     return element.clientWidth - padding;
 }
 
 onMount(() => {
-    console.log('%cImager.onMount', 'background-color:green', pid, field);
     if (!wrapper) return;
 
     let parent = target.parentElement;
@@ -592,24 +522,17 @@ onMount(() => {
 
     let parentHeight = parent.clientHeight;
     let parentWidth = getElementContentWidth(parent);
-    console.log('%cparentHeight', 'background-color:blue', parentHeight);
-    console.log('%cparentWidth', 'background-color:blue', parentWidth);
-    console.log('%cheight', 'background-color:blue', height);
-    console.log('%cwidth', 'background-color:blue', width);
 
     if (displayWidth === '100%') {
-        console.log('%cdisplayHeight', 'background-color:blue', displayHeight);
         displayWidth = parentWidth;
 
         if (!displayHeight && height && width) {
             displayHeight = Math.floor(displayWidth / width * height + 0.5);
-            console.log('%cdisplayHeight', 'background-color:purple', displayHeight);
         }
     }
     else if (width) {
         displayWidth = width;
     }
-    console.log('%cdisplayWidth', 'background-color:blue', displayWidth);
 
     if (displayHeight === '100%') {
         displayHeight = parentHeight;
@@ -617,7 +540,6 @@ onMount(() => {
     else if (height) {
         displayHeight = height;
     }
-    console.log('%cdisplayHeight', 'background-color:blue', displayHeight);
 
     if (pid) {
         label = get(store)[pid][field].label;
@@ -625,28 +547,6 @@ onMount(() => {
 
 });
 </script>
-
-<!-- QImager.svelte -->
-<!-- debug:{debug} {typeof debug}, -->
-<!-- pid:{pid}, -->
-<!-- hover:{hover}, -->
-<!-- focused:{focused}, -->
-<!-- responsive:{responsive} {typeof responsive}, -->
-<!-- imagebox:{imagebox}, -->
-<!-- message:{message}, -->
-<!-- src:{src}, -->
-<!-- tiny:{tiny}, -->
-<!-- title:{title}, -->
-<!-- type:{type} {typeof type}, -->
-<!-- percent: {percent}, -->
-<!-- displayHeight:{displayHeight} {typeof displayHeight}, -->
-<!-- displayWidth:{displayWidth} {typeof displayWidth}, -->
-<!-- imageHeight:{imageHeight} {typeof imageHeight}, -->
-<!-- imageWidth:{imageWidth} {typeof imageWidth}, -->
-<!-- maxHeight:{maxHeight} {typeof maxHeight}, -->
-<!-- maxWidth:{maxWidth} {typeof maxWidth}, -->
-<!-- height:{height} {typeof height}, -->
-<!-- width:{width} {typeof width}, -->
 
 <div class="qimage-wrapper"
     class:src
@@ -667,10 +567,6 @@ onMount(() => {
               `
         }
     >
-            <!-- onmouseover={imgMouseover} -->
-            <!-- onmouseout={imgMouseout} -->
-            <!-- onfocus={imgMouseover} -->
-            <!-- onblur={imgMouseout} -->
         <img bind:this={image}
             {src}
             alt={title}
@@ -679,8 +575,6 @@ onMount(() => {
             class:img-fluid={responsive}
             style:max-width={responsive ? '100%' : undefined}
         >
-
-            <!-- class:hover={hover} -->
         <button type="button" class="btn-edit"
             aria-label="edit image"
             class:btn-pic={src}
@@ -689,8 +583,6 @@ onMount(() => {
         >
             <svg viewBox="0 0 100 100" fill-rule="evenodd" clip-rule="evenodd" stroke-linejoin="round" stroke-miterlimit="2"><path d="M0 0h100.005v100H0z" style="fill:none" transform="scale(.99995 1)"/><circle cx="769.5" cy="970" r="2" transform="matrix(7.5 0 0 7.5 -5740.25 -7244)"/><path d="M19.007 52h62v15h-62zM18.995 74h42v15h-42zM69 23 51 41h36z"/></svg>
         </button>
-        <!-- {#if !pid || focused} -->
-        <!-- {/if} -->
     </div>
 
     {:else}
