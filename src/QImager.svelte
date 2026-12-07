@@ -7,6 +7,8 @@ import { store, get } from './stores';
 import type ImagerBox from './ImagerBox.svelte';
 import type Message from './Message.svelte';
 
+export const componentName = 'QImager';
+
 type Props = {
     api: string;
     debug?: boolean | 'warn';
@@ -56,7 +58,6 @@ let image = $state<HTMLImageElement>();
 let label = $state('');
 let dropArea = $state<HTMLElement>();
 
-let hover = $state(true);
 let focused = $state(false);
 let highlight = $state(false);
 
@@ -444,7 +445,7 @@ function editHandler(event) {
 }
 
 // function imgMouseover(event: MouseEvent | FocusEvent) {
-console.log('%cimgMouseover', 'background-color:green', event);
+// console.log('%cimgMouseover', 'background-color:green', event);
 
 //     if (event.target instanceof HTMLImageElement) {
 //         hover = true;
@@ -680,7 +681,6 @@ onMount(() => {
             style:max-width={responsive ? '100%' : undefined}
         >
 
-            <!-- class:hover={hover} -->
         <button type="button" class="btn-edit"
             aria-label="edit image"
             class:btn-pic={src}

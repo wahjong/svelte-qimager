@@ -1,7 +1,7 @@
 node_modules
-server
 html
 package-lock.json
 stats.html
+uploads
 *.crt
 *.key

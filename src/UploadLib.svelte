@@ -4,24 +4,24 @@ export const MAXFILES = 3;
 export const mimetypes = ['application/msword', 'application/pdf', 'application/vnd.ms-excel', 'application/vnd.ms-powerpoint', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'application/vnd.openxmlformats-officedocument.presentationml.slideshow', 'application/vnd.openxmlformats-officedocument.presentationml.presentation', 'image/png', 'image/jpeg', 'image/jpg'];
 export const extension = /\.(doc|docx|jpeg|jpg|pdf|png|ppt|pptx|xls|xlsx)$/;
 export const wordings = {
-    "msg_copied_url": `Copied link: <a href="{0}" target="_blank">{0}</a>`,
-    "invalid_attachment_format": "{0} is not supported in formats: doc, docx, jpeg, jpg, pdf, png, xls, xlsx",
-    "invalid_file_format": "{0} is not supported in formats: doc, docx, jpeg, jpg, pdf, png, ppt, pptx, xls, xlsx",
-    "invalid_image_format": "{0} is not supported in formats: jpeg, jpg",
-    "invalid_image_dimension": "The dimension of the image is not correct. It should be {1}px width and {0}px height.",
-    "invalid_image_height": "The height of the image is not correct. It should be {0}px height.",
-    "invalid_image_width": "The width of the image is not correct. It should be {0}px width.",
-    "exceed_image_height": "The height of the image is exceed. It should be less than {0}px.",
-    "exceed_image_width": "The width of the image is exceed. It should be less than {0}px.",
-    "limit_file_size": "Size of each file cannot exceed {1}MB!",
-    "limit_total_size": "Total file size cannot exceed {0}MB!",
-    "limit_file_count": "Only allow maximum {0} files",
-    "file_not_exist": "File not found {0}",
-    "unexpected_error": "Unexpected error {0}\n{1}",
-    "file_delete_comfirm": "Are you sure to delete image?",
-    "question_delete_comfirm": "Are you sure to delele question?",
-    "page_delete_comfirm": "Are you sure to delete page?",
-    "field_clone_comfirm": "Add a question of {0}?",
+    'msg_copied_url': `Copied link: <a href="{0}" target="_blank">{0}</a>`,
+    'invalid_attachment_format': '{0} is not supported in formats: doc, docx, ics, jpeg, jpg, pdf, png, xls, xlsx',
+    'invalid_file_format': '{0} is not supported in formats: doc, docx, jpeg, jpg, pdf, png, ppt, pptx, xls, xlsx',
+    'invalid_image_format': '{0} is not supported in formats: jpeg, jpg',
+    'invalid_image_dimension': 'The dimension of the image is not correct. It should be {1}px width and {0}px height.',
+    'invalid_image_height': 'The height of the image is not correct. It should be {0}px height.',
+    'invalid_image_width': 'The width of the image is not correct. It should be {0}px width.',
+    'exceed_image_height': 'The height of the image is exceed. It should be less than {0}px.',
+    'exceed_image_width': 'The width of the image is exceed. It should be less than {0}px.',
+    'limit_file_size': 'Size of each file cannot exceed {1}MB!',
+    'limit_total_size': 'Total file size cannot exceed {0}MB!',
+    'limit_file_count': 'Only allow maximum {0} files',
+    'file_not_exist': 'File not found {0}',
+    'unexpected_error': 'Unexpected error {0}\n{1}',
+    'file_delete_comfirm': 'Are you sure to delete image?',
+    'question_delete_comfirm': 'Are you sure to delele question?',
+    'page_delete_comfirm': 'Are you sure to delete page?',
+    'field_clone_comfirm': 'Add a question of {0}?',
 }
 
 import { html_entity_decode } from '../../svelte-textfield/src/actions/htmlentities';
@@ -81,7 +81,7 @@ export function decodeHtmlEntities(str) {
 export function stringFormat(format: string, ...args: unknown[]): string {
     return wordings[format].replace(
         /{(\d+)}/g,
-        (match, number) => args[Number(number)] ?? match
+        (match: string, number: string) => args[Number(number)] ?? match
     );
 }
 

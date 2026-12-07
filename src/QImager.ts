@@ -6,7 +6,7 @@ import { imagerbox, message } from './modals';
 import QImager from './QImager.svelte';
 
 document.querySelectorAll<HTMLElement>('qimager').forEach((ele, i) => {
-    console.log('%cInitializing QImager...', 'background-color:green', ele);
+    console.log('%cInitializing QImager...', 'background-color:green', i, ele);
 
     const name = ele.dataset.name ||  'qimage_' + i;
 
@@ -123,4 +123,5 @@ document.querySelectorAll<HTMLElement>('qimager').forEach((ele, i) => {
         }
     });
 
+    console.log('%cwindow[%s]', 'background-color:purple', name, window[name].componentName);
 });
