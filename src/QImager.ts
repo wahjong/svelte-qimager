@@ -106,5 +106,4 @@ document.querySelectorAll<HTMLElement>('qimager').forEach((ele, i) => {
             },
         }
     });
-
 });

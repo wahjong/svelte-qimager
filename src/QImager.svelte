@@ -7,6 +7,8 @@ import { store, get } from './stores';
 import type ImagerBox from './ImagerBox.svelte';
 import type Message from './Message.svelte';
 
+export const componentName = 'QImager';
+
 type Props = {
     api: string;
     debug?: boolean | 'warn';
@@ -56,7 +58,6 @@ let image = $state<HTMLImageElement>();
 let label = $state('');
 let dropArea = $state<HTMLElement>();
 
-let hover = $state(true);
 let focused = $state(false);
 let highlight = $state(false);
 
